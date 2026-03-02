@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    /* Output */
+    "outDir": "./dist",
+
+    /* ESM Setup */
+    "module": "CommonJS",
+    "moduleResolution": "node",
+
+    /* Strictness */
+    "strict": true,
+    "noImplicitAny": true,
+
+    /* Interop */
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+
+    /* Performance */
+    "skipLibCheck": true,
+    "removeComments": true,
+    "sourceMap": false
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

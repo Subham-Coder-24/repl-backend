@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  name     String?
+  clerkId  String    @unique
+  projects Project[]
+}
+model TechStack {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  projects  Project[]
+}
+model Project {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id])
+  techStackId Int
+  techStack   TechStack  @relation(fields: [techStackId], references: [id])
+}
+
